@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowLeft01Icon, ArrowRight01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
@@ -134,9 +136,7 @@ export function HirePlanner({ machine, today, diary, initial }: HirePlannerProps
           disabled={!canGoBack}
           onClick={() => setMonth(addMonths(month, -1))}
         >
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <HugeiconsIcon icon={ArrowLeft01Icon} size={18} strokeWidth={2} aria-hidden="true" />
         </button>
         <p aria-live="polite" className="font-semibold">
           {formatDay(month, "month")}
@@ -148,9 +148,7 @@ export function HirePlanner({ machine, today, diary, initial }: HirePlannerProps
           disabled={!canGoForward}
           onClick={() => setMonth(addMonths(month, 1))}
         >
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={2} aria-hidden="true" />
         </button>
       </div>
 
@@ -238,9 +236,7 @@ export function HirePlanner({ machine, today, diary, initial }: HirePlannerProps
               </p>
             ) : unitsFree.length > 0 ? (
               <p className="mt-1 flex items-center gap-1.5 text-ok">
-                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-                  <path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                <HugeiconsIcon icon={Tick02Icon} size={16} strokeWidth={2.2} aria-hidden="true" className="shrink-0" />
                 <span className="font-medium">
                   {unitsFree.length} free for the whole window at {freeDepots.map((id) => getDepot(id).name).join(", ")}
                 </span>

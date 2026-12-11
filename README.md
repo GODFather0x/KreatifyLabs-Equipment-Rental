@@ -37,6 +37,7 @@ The brand in the interface, Ferrow Plant Hire, is fictional. Its machines, price
 | Styling | Tailwind CSS 4, design tokens as CSS variables in `src/app/globals.css` |
 | Motion | GSAP (price roll, confirmation tick, scroll reveals), Lenis smooth scroll for mouse and trackpad, CSS keyframes for first-paint motion |
 | Components | React Bits `SplitText` and `AnimatedContent` (see sources below) |
+| Icons | Hugeicons (free set) through `@hugeicons/react` |
 | Validation | Zod at the server boundary |
 | Tests | Vitest for the date, pricing, availability and URL-parsing logic |
 | Fonts | Archivo Variable, IBM Plex Sans, IBM Plex Mono, self-hosted through Fontsource |
@@ -96,6 +97,7 @@ Also checked:
 - **Machine drawings, wordmark and icon:** drawn in code as SVG for this project (`src/components/MachineArt.tsx`, `Wordmark.tsx`, `src/app/icon.svg`). No photographs or third-party imagery.
 - **Fonts:** Archivo, IBM Plex Sans and IBM Plex Mono, SIL Open Font License 1.1, installed from the Fontsource npm packages.
 - **React Bits:** `SplitText` and `AnimatedContent` from [reactbits.dev](https://reactbits.dev) (TypeScript and Tailwind variants), used under the React Bits licence (MIT with Commons Clause). Two local changes are noted at the top of each file: the pre-animation hidden state only applies when scripts are running, and a ref update was moved into an effect. These two files keep their original licence and are not covered by this repository's MIT licence.
+- **Icons:** Hugeicons free icon set, MIT licence, from the `@hugeicons/core-free-icons` npm package.
 - **GSAP:** standard GSAP licence, free for commercial use. **Lenis:** MIT.
 
 ![Reservation review on mobile](docs/booking-mobile.jpg)

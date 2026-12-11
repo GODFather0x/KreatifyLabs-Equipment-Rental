@@ -1,5 +1,7 @@
 "use client";
 
+import { Tick02Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import Link from "next/link";
@@ -32,26 +34,18 @@ export function Confirmation({ reference }: { reference: string }) {
     readBookings,
     () => null,
   );
-  const tick = useRef<SVGSVGElement>(null);
+  const tick = useRef<HTMLSpanElement>(null);
   const booking = (bookings ?? NONE).find((item) => item.ref === reference);
 
   useGSAP(
     () => {
       if (!booking || !tick.current) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const path = tick.current.querySelector("path");
-      const ring = tick.current.querySelector("circle");
-      if (!path || !ring) return;
-      const length = path.getTotalLength();
+      const mark = tick.current.querySelector("svg");
       gsap
         .timeline()
-        .from(ring, { scale: 0.9, opacity: 0, transformOrigin: "50% 50%", duration: 0.35, ease: "power3.out" })
-        .fromTo(
-          path,
-          { strokeDasharray: length, strokeDashoffset: length },
-          { strokeDashoffset: 0, duration: 0.45, ease: "power2.out" },
-          "-=0.1",
-        );
+        .from(tick.current, { scale: 0.9, opacity: 0, duration: 0.35, ease: "power3.out" })
+        .from(mark, { scale: 0.4, opacity: 0, duration: 0.4, ease: "back.out(2)" }, "-=0.1");
     },
     { dependencies: [booking?.ref] },
   );
@@ -89,10 +83,9 @@ export function Confirmation({ reference }: { reference: string }) {
   return (
     <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
       <div>
-        <svg ref={tick} width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
-          <circle cx="28" cy="28" r="28" fill="var(--ok)" />
-          <path d="M17 29 25 37 40 20" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        <span ref={tick} className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-ok text-white">
+          <HugeiconsIcon icon={Tick02Icon} size={32} strokeWidth={2.6} aria-hidden="true" />
+        </span>
         <h1 className="mt-5 text-title">Reserved. Unit {booking.unit} is yours.</h1>
         <p className="mt-3 max-w-prose text-lg text-muted">
           {booking.machineName}, {formatDay(booking.start, "full")} to {formatDay(booking.end, "full")}.

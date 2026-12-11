@@ -1,3 +1,5 @@
+import { Tick02Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -177,9 +179,7 @@ async function Results({ searchParams }: { searchParams: Promise<RawParams> }) {
                           {free > 0 ? (
                             <span className="text-sm">
                               <span className="flex items-center gap-1.5 font-semibold text-ok">
-                                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-                                  <path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
+                                <HugeiconsIcon icon={Tick02Icon} size={16} strokeWidth={2.2} aria-hidden="true" />
                                 {free} free
                               </span>
                               <span className="text-muted">{depots.map((id) => getDepot(id).name).join(", ")}</span>
