@@ -54,11 +54,13 @@ const STEPS = [
 export default function HomePage() {
   return (
     <>
-      <section className="container-page pt-8 sm:pt-12">
-        <div className="hero-grid">
+      <section className="container-page relative pt-10 sm:pt-16">
+        <div aria-hidden="true" className="glow -left-40 top-10 h-80 w-80 bg-accent opacity-[0.16]" />
+        <div aria-hidden="true" className="glow right-0 top-40 h-96 w-96 bg-[#3d6bff] opacity-[0.12]" />
+        <div className="hero-grid relative">
           <div className="[grid-area:intro]">
             <h1 className="text-display">Hire plant without the phone tag.</h1>
-            <p className="mt-4 max-w-md text-lg text-muted">
+            <p className="mt-5 max-w-md text-lg text-muted">
               Live availability across four depots, priced before you book.
             </p>
           </div>
@@ -86,7 +88,7 @@ export default function HomePage() {
               return (
                 <li key={category.id}>
                   <Link href={`/fleet?category=${category.id}`} className="group block">
-                    <span className="block rounded-lg bg-surface p-4 transition-colors duration-200 group-hover:bg-raised">
+                    <span className="tile block p-4 transition-colors duration-200 group-hover:border-border-strong">
                       <MachineArt kind={machines[0].art} scale={machines[0].artScale} className="mx-auto h-36 w-full" />
                     </span>
                     <span className="mt-4 block font-display text-xl font-bold [font-stretch:112%]">
@@ -141,7 +143,7 @@ export default function HomePage() {
         <h2 id="depots" className="text-title">
           Four depots, one diary
         </h2>
-        <div className="mt-8 overflow-hidden rounded-lg border border-border bg-surface">
+        <div className="panel mt-8 overflow-hidden">
           <table className="w-full text-left">
             <caption className="sr-only">Depots, opening hours and units held</caption>
             <thead className="hidden text-sm text-muted sm:table-header-group">
@@ -178,7 +180,7 @@ export default function HomePage() {
       </section>
 
       <section aria-labelledby="cta-title" className="container-page mt-28">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-lg bg-accent-soft p-8 sm:p-10 md:flex-row md:items-center">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-lg border border-accent/30 bg-accent-soft p-8 sm:p-12 md:flex-row md:items-center">
           <div>
             <h2 id="cta-title" className="text-title">
               Need it on site tomorrow?

@@ -149,7 +149,7 @@ async function Results({ searchParams }: { searchParams: Promise<RawParams> }) {
           </p>
 
           {results.length === 0 ? (
-            <div className="mt-8 rounded-lg border border-border bg-surface p-8">
+            <div className="panel mt-8 p-8">
               <h2 className="text-heading">Nothing of that type is held at this depot</h2>
               <p className="mt-2 text-muted">Other depots can deliver to you. Widen the search to see them.</p>
               <Link href={`/fleet${toQuery({ ...base, depot: undefined, category: search.category })}`} className="btn btn-quiet mt-5">
@@ -164,7 +164,7 @@ async function Results({ searchParams }: { searchParams: Promise<RawParams> }) {
                   <li key={machine.slug} className="flex">
                     <Link
                       href={href}
-                      className="group flex w-full flex-col rounded-lg border border-border bg-surface transition-[border-color,background-color] duration-200 hover:border-border-strong hover:bg-raised"
+                      className="tile group flex w-full flex-col transition-[border-color] duration-200 hover:border-border-strong"
                     >
                       <span className="relative block px-4 pt-4">
                         <span className="tabular absolute left-4 top-4 font-mono text-xs text-muted">{machine.code}</span>

@@ -206,21 +206,39 @@ interface MachineArtProps {
   scale?: number;
   /** Pass a label when the drawing is the only description of the machine. */
   label?: string;
+  /** Overall size, drawn as dimension lines around the machine. */
+  size?: { length: string; height: string };
   className?: string;
 }
 
+const dim = { stroke: "var(--muted)", strokeWidth: 0.8, fill: "none" } as const;
+
 /** Side-profile fleet drawings, written as SVG so every machine wears the same livery. */
-export function MachineArt({ kind, scale = 1, label, className }: MachineArtProps) {
+export function MachineArt({ kind, scale = 1, label, size, className }: MachineArtProps) {
+  const half = 100 * scale;
+  const top = 142 - 132 * scale;
   return (
     <svg
-      viewBox="0 0 240 160"
+      viewBox={size ? "-34 -4 300 180" : "0 0 240 160"}
       className={className}
       role={label ? "img" : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
     >
-      <ellipse cx={120} cy={143} rx={92 * scale} ry={4.5} fill="var(--text)" opacity={0.09} />
+      <ellipse cx={120} cy={143} rx={92 * scale} ry={4.5} fill="#000" opacity={0.35} />
       <g transform={`translate(120 142) scale(${scale}) translate(-120 -142)`}>{DRAWINGS[kind](scale)}</g>
+      {size ? (
+        <g fontFamily="var(--font-mono)" fontSize={7.5} fill="var(--muted)">
+          <path d={`M${120 - half} 158H${120 + half}M${120 - half} 154v8M${120 + half} 154v8`} {...dim} />
+          <text x={120} y={170} textAnchor="middle">
+            {size.length}
+          </text>
+          <path d={`M${106 - half} ${top}V142M${102 - half} ${top}h8M${102 - half} 142h8`} {...dim} />
+          <text x={100 - half} y={(top + 142) / 2} textAnchor="end" dominantBaseline="middle">
+            {size.height}
+          </text>
+        </g>
+      ) : null}
     </svg>
   );
 }

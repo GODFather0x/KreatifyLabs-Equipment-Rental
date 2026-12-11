@@ -100,7 +100,7 @@ export function HirePlanner({ machine, today, diary, initial }: HirePlannerProps
       : `${price.days} ${price.days === 1 ? "day" : "days"}${price.cappedAtWeek ? ", charged as one week" : ""}`;
 
   return (
-    <section aria-labelledby="planner-title" className="rounded-lg border border-border bg-raised p-5 shadow-raised sm:p-6">
+    <section aria-labelledby="planner-title" className="panel p-5 sm:p-6">
       <h2 id="planner-title" className="text-heading">
         Check the diary
       </h2>

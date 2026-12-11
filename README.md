@@ -21,6 +21,7 @@ The brand in the interface, Ferrow Plant Hire, is fictional. Its machines, price
 - **Yard diary board.** Fourteen days of fleet availability. Drag across the day strip, or type the dates, and the board, the search form and every link share the same hire window.
 - **Search that lives in the URL.** Category, depot, dates and sort are plain query parameters, so results are shareable and the back button works. The filter form still works with scripts off.
 - **Availability that matches how hire works.** A machine is only "free" if one physical unit is free for every day of the window. When none is, the site offers the next window of the same length.
+- **Dimensioned machine drawings.** Each machine page shows the side profile with overall length and height marked.
 - **Per-machine calendar.** Month view with booked days hatched and "last unit" days marked, arrow-key navigation and a live quote.
 - **Honest pricing.** Day rate, weekly rate, the weekly cap on extra days, transport each way, optional damage waiver and VAT, all in integer pence.
 - **Three-step reservation.** Delivery, details, review. Validation on each step, errors next to the field, focus moved to the first problem.
@@ -80,10 +81,12 @@ Measured on 11 December 2026 against the production build (`next start`) on a 2-
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|
-| Home, mobile | 87 | 100 | 100 | 100 | 0.9 s | 0.038 | 540 ms |
-| Machine page, mobile | 95 | 100 | 100 | 100 | 0.9 s | 0.002 | 270 ms |
-| Fleet results, mobile | 92 | 100 | 100 | 100 | 0.9 s | 0.083 | 310 ms |
-| Home, desktop | 100 | 100 | 100 | 100 | 0.3 s | 0.001 | 20 ms |
+| Home, mobile | 86 to 89 (one run at 79) | 100 | 100 | 100 | 0.9 to 1.1 s | 0.04 | 440 to 940 ms |
+| Machine page, mobile | 93 | 100 | 100 | 100 | 0.9 s | 0.002 | 320 ms |
+| Fleet results, mobile | 81 to 92 | 100 | 100 | 100 | 0.9 to 3.9 s | 0.001 to 0.084 | 280 to 350 ms |
+| Home, desktop | 100 | 100 | 100 | 100 | 0.3 s | 0.001 | 60 ms |
+
+Scores are ranges across three to four runs. The fleet page's largest paint is the streamed results line, so its timing moves with server load.
 
 Also checked:
 

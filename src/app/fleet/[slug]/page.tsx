@@ -71,13 +71,14 @@ export default async function MachinePage({ params, searchParams }: PageProps<"/
 
       <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
         <div>
-          <div className="relative rounded-lg bg-surface px-6 py-8 sm:py-12">
+          <div className="tile relative px-6 py-8 sm:py-12">
             <span className="tabular absolute left-5 top-4 font-mono text-sm text-muted">{machine.code}</span>
             <span className="absolute right-5 top-4 text-sm text-muted">{machine.power}</span>
             <MachineArt
               kind={machine.art}
               scale={machine.artScale}
-              label={`Side view drawing of the ${machine.name}`}
+              label={`Side view drawing of the ${machine.name}, ${machine.size.length} long and ${machine.size.height} high`}
+              size={machine.size}
               className="mx-auto h-48 w-full max-w-xl sm:h-72"
             />
           </div>

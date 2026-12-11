@@ -83,7 +83,7 @@ export function Confirmation({ reference }: { reference: string }) {
   return (
     <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
       <div>
-        <span ref={tick} className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-ok text-white">
+        <span ref={tick} className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-ok text-bg">
           <HugeiconsIcon icon={Tick02Icon} size={32} strokeWidth={2.6} aria-hidden="true" />
         </span>
         <h1 className="mt-5 text-title">Reserved. Unit {booking.unit} is yours.</h1>
@@ -122,7 +122,7 @@ export function Confirmation({ reference }: { reference: string }) {
         </div>
       </div>
 
-      <aside aria-label="Reservation total" className="rounded-lg border border-border bg-raised p-5 shadow-raised sm:p-6 lg:self-start">
+      <aside aria-label="Reservation total" className="panel p-5 sm:p-6 lg:self-start">
         <dl className="space-y-2">
           <div className="flex items-baseline justify-between gap-4">
             <dt className="text-muted">

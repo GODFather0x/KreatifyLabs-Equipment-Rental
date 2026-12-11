@@ -1,6 +1,6 @@
 /*
-  Ferrow Plant Hire | Lane: PRODUCT with a BRAND shell | Direction: Yard diary board
-  Dials: VARIANCE 5, MOTION 4, DENSITY 6
+  Ferrow Plant Hire | Lane: PRODUCT with a BRAND shell | Direction: Night yard, lit diary
+  Dials: VARIANCE 6, MOTION 5, DENSITY 5
 */
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/wdth.css";
@@ -11,45 +11,44 @@
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  /* Surfaces: cool concrete greys, tinted toward the ink */
-  --bg: #eceeef;
-  --surface: #f6f7f7;
-  --raised: #ffffff;
-  --text: #11171b;
-  --muted: #47525a;
-  --border: #cfd5d9;
-  --border-strong: #77838a;
+  /* Surfaces: near-black with a cool tint, so the fleet orange carries all the warmth */
+  --bg: #07090b;
+  --surface: #0e1114;
+  --raised: #14181c;
+  --text: #f3f5f6;
+  --muted: #9ba6ad;
+  --border: #22292e;
+  --border-strong: #5f6a72;
 
   /* Fleet orange: every machine in the yard wears it, so the interface uses it for action only */
   --accent: #ff5a1f;
-  --accent-hover: #f0490c;
-  --accent-contrast: #11171b;
-  --accent-ink: #b13506;
-  --accent-soft: #ffe3d6;
+  --accent-hover: #ff7038;
+  --accent-contrast: #0b0d0f;
+  --accent-ink: #ff8a5c;
+  --accent-soft: #2a1710;
 
-  --ok: #17693a;
-  --ok-soft: #dcefe3;
-  --danger: #b3261e;
-  --danger-soft: #fbe4e2;
+  --ok: #5bd68a;
+  --ok-soft: #10241a;
+  --danger: #ff7b6e;
+  --danger-soft: #2a1513;
 
-  /* The yard diary is the one dark surface on the page */
-  --board: #11171b;
-  --board-raised: #1a2227;
-  --board-line: #2d383f;
-  --board-text: #eef1f2;
-  --board-muted: #a6b1b8;
+  --board: #0b0e11;
+  --board-raised: #161b20;
+  --board-line: #242b31;
+  --board-text: #f3f5f6;
+  --board-muted: #9ba6ad;
   --board-busy: #55636c;
 
-  --machine-dark: #1d252a;
-  --machine-steel: #8b979e;
+  --machine-dark: #3b454c;
+  --machine-steel: #9aa6ad;
   --machine-glass: #c9dbe4;
   --machine-lamp: #ffe7a3;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 22px;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -57,7 +56,7 @@
   --dur-ui: 200ms;
   --dur-enter: 320ms;
 
-  --shadow-raised: 0 1px 1px rgb(17 23 27 / 0.04), 0 4px 10px rgb(17 23 27 / 0.05), 0 14px 28px rgb(17 23 27 / 0.05);
+  --shadow-raised: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 24px 60px rgb(0 0 0 / 0.45);
 }
 
 @theme inline {
@@ -88,8 +87,8 @@
   --font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
-  --text-title: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  --text-display: clamp(2.75rem, 1.6rem + 3.9vw, 4.5rem);
+  --text-title: clamp(1.875rem, 1.3rem + 2.2vw, 3.25rem);
   --text-heading: 1.375rem;
 
   --radius-sm: var(--radius-sm);
@@ -125,8 +124,8 @@ h3 {
   font-family: var(--font-display);
   font-weight: 700;
   font-stretch: 112%;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -192,15 +191,46 @@ label[for] {
     }
   }
 
+  /* Soft light behind the hero: one warm, one cool, both far out of focus */
+  .glow {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(110px);
+    pointer-events: none;
+  }
+
+  .panel {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(180deg, var(--raised), var(--surface));
+    box-shadow: var(--shadow-raised);
+  }
+
+  .tile {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: radial-gradient(120% 90% at 50% 100%, #20262b 0%, var(--surface) 62%);
+  }
+
+  .label-caps {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     min-height: 48px;
-    padding: 0.625rem 1.25rem;
-    border-radius: var(--radius-md);
+    padding: 0.75rem 1.6rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
     font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     line-height: 1.2;
     text-align: center;
     transition:

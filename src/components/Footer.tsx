@@ -4,7 +4,7 @@ import { Wordmark } from "./Wordmark";
 
 export function Footer() {
   return (
-    <footer className="on-board mt-24 bg-board text-board-text">
+    <footer className="on-board mt-28 border-t border-border bg-board text-board-text">
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Wordmark tone="light" />

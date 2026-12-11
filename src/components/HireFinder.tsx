@@ -9,6 +9,8 @@ import { addDays, diffDays, formatDay, maxDay, minDay, weekdayIndex, type ISODay
 import { CATEGORIES, DEPOTS, FLEET, isDepotId, unitCount, type DepotId } from "@/lib/fleet";
 import { formatMoney, quote } from "@/lib/pricing";
 import { toQuery, validWindow } from "@/lib/search";
+import { Tick02Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { MachineArt } from "./MachineArt";
 
 const BOARD_DAYS = 14;
@@ -186,7 +188,7 @@ export function HireFinder({ today, diary }: HireFinderProps) {
           </button>
         </form>
 
-        <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-border pt-5">
+        <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-border pt-6">
           {[
             [String(FLEET.length), "machine types"],
             [String(FLEET.reduce((sum, machine) => sum + unitCount(machine), 0)), "units in the fleet"],
@@ -194,7 +196,7 @@ export function HireFinder({ today, diary }: HireFinderProps) {
           ].map(([value, label]) => (
             <div key={label} className="flex flex-col-reverse">
               <dt className="text-sm text-muted">{label}</dt>
-              <dd className="tabular font-mono text-xl font-medium">{value}</dd>
+              <dd className="tabular font-display text-3xl font-bold [font-stretch:112%]">{value}</dd>
             </div>
           ))}
         </dl>
@@ -202,7 +204,7 @@ export function HireFinder({ today, diary }: HireFinderProps) {
 
       <section
         aria-labelledby="yard-diary-title"
-        className="on-board rounded-lg bg-board p-3 text-board-text shadow-raised [grid-area:board] sm:p-6"
+        className="on-board panel relative p-3 text-board-text [grid-area:board] sm:p-6"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <h2 id="yard-diary-title" className="text-heading">
@@ -256,7 +258,7 @@ export function HireFinder({ today, diary }: HireFinderProps) {
                     keyAnchor.current = day;
                   }
                 }}
-                className={`${index >= 7 ? "hidden sm:flex" : index === 6 ? "hidden min-[390px]:flex" : "flex"} min-h-12 flex-col items-center justify-center rounded-sm text-sm transition-colors duration-150 ${
+                className={`${index >= 7 ? "hidden sm:flex" : index === 6 ? "hidden min-[390px]:flex" : "flex"} min-h-12 flex-col items-center justify-center rounded-sm text-sm ${
                   selected
                     ? "bg-accent font-semibold text-accent-contrast"
                     : `bg-board-raised ${weekend ? "text-board-muted" : "text-board-text"}`
@@ -298,15 +300,17 @@ export function HireFinder({ today, diary }: HireFinderProps) {
                         <span className="text-board-muted">Not held here</span>
                       ) : available ? (
                         <>
-                          <span className="tabular text-board-muted">
+                          <span className="tabular flex items-center gap-1.5 font-medium text-ok">
+                            <HugeiconsIcon icon={Tick02Icon} size={14} strokeWidth={2.4} aria-hidden="true" />
                             {freeForWindow} free
+                            {length > 1 ? <span className="hidden sm:inline"> all {length} days</span> : null}
                           </span>
                           <span className="tabular font-mono text-base font-medium text-board-text">
                             {formatMoney(price, true)}
                           </span>
                         </>
                       ) : (
-                        <span className="text-board-muted">Out on hire</span>
+                        <span className="text-board-muted">None free{length > 1 ? <span className="hidden sm:inline"> all {length} days</span> : null}</span>
                       )}
                     </span>
                   </span>
@@ -340,6 +344,7 @@ export function HireFinder({ today, diary }: HireFinderProps) {
             <span className="flex items-center gap-2">
               <span aria-hidden="true" className="h-2.5 w-5 rounded-[2px] bg-accent" /> Your window
             </span>
+            <span>Prices are hire only, ex VAT</span>
             <span className="flex items-center gap-2">
               <span aria-hidden="true" className="cell-busy h-2.5 w-5 rounded-[2px]" /> All units out
             </span>

@@ -20,7 +20,7 @@ The hire company shown, Ferrow, is fictional. No client data, results or testimo
 
 **Do the money on the server.** The quote shown in the browser and the quote stored with the reservation come from the same pure function, but the server action never accepts a price, a unit or an availability claim from the client. It validates the input with a schema, checks the window, finds a free unit, allocates it and recalculates the total.
 
-**Design for the yard, not the boardroom.** Cool concrete greys, one fleet orange used only for the hire window and for actions, a wide industrial display face, and monospaced figures for prices and specifications. Every machine is drawn in code in the same livery, so the fleet reads as one fleet.
+**Design for a night yard.** A near-black interface with one lit surface, the diary, and one fleet orange used only for the hire window and for actions. A wide industrial display face, uppercase navigation, and monospaced figures for prices and specifications. Every machine is drawn in code in the same livery, and each machine page shows its drawing with overall length and height marked, so the image answers a hire question.
 
 ## Key decisions and trade-offs
 
@@ -32,8 +32,8 @@ The hire company shown, Ferrow, is fictional. No client data, results or testimo
 | Whole days in UTC as ISO strings | Server and browser always agree on what "Tuesday" is, and string comparison is date comparison | A production build serving one country would pin the business time zone instead |
 | Weekly cap on extra days | Six day rates should never cost more than a week. This is how hire is actually priced | The quote needs a line that explains "charged as one week" |
 | Static shell with streamed diary (partial prerendering) | The heading and layout paint immediately, the date-dependent diary streams in | Needs care so the streamed part reserves its space and does not shift the page |
-| SVG drawings instead of photography | Consistent livery, no licensing risk, a few kilobytes for the whole fleet | Less realism than studio photography. A real fleet would be photographed on one backdrop |
-| Light theme only | A deliberate choice for an outdoor, daylight use case, with one dark surface (the diary) for contrast | No dark mode for night-shift users yet |
+| Dimensioned SVG drawings instead of photography | Consistent livery, no licensing risk, a few kilobytes for the whole fleet, and the size is on the drawing | Less realism than studio photography. A real fleet would be photographed on one backdrop |
+| Dark theme only | One deliberate look, with the orange hire window as the brightest thing on screen | No light mode for bright daylight on site yet |
 | Lenis only for mouse and trackpad, loaded when idle | Touch devices keep native scroll and first paint is not delayed | Scroll feel differs slightly between input types |
 
 ## What a production version would add

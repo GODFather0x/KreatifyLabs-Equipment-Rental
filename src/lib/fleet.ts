@@ -46,6 +46,8 @@ export interface Machine {
   transport: "light" | "heavy";
   /** Units held at each depot. */
   units: Partial<Record<DepotId, number>>;
+  /** Overall transport size, drawn as dimension lines on the machine page. */
+  size: { length: string; height: string };
   specs: { label: string; value: string }[];
   goodFor: string[];
 }
@@ -65,6 +67,7 @@ export const FLEET: Machine[] = [
     weekRate: 34000,
     transport: "light",
     units: { leeds: 3, manchester: 2, birmingham: 2, bristol: 1 },
+    size: { length: "3.6 m", height: "2.3 m" },
     specs: [
       { label: "Operating weight", value: "1,840 kg" },
       { label: "Dig depth", value: "2.4 m" },
@@ -88,6 +91,7 @@ export const FLEET: Machine[] = [
     weekRate: 45000,
     transport: "heavy",
     units: { leeds: 2, manchester: 2, birmingham: 1, bristol: 1 },
+    size: { length: "4.6 m", height: "2.5 m" },
     specs: [
       { label: "Operating weight", value: "2,950 kg" },
       { label: "Dig depth", value: "3.1 m" },
@@ -111,6 +115,7 @@ export const FLEET: Machine[] = [
     weekRate: 78000,
     transport: "heavy",
     units: { leeds: 1, manchester: 1, birmingham: 1 },
+    size: { length: "6.3 m", height: "2.7 m" },
     specs: [
       { label: "Operating weight", value: "8,300 kg" },
       { label: "Dig depth", value: "4.2 m" },
@@ -134,6 +139,7 @@ export const FLEET: Machine[] = [
     weekRate: 30000,
     transport: "heavy",
     units: { leeds: 2, manchester: 2, birmingham: 2, bristol: 1 },
+    size: { length: "3.9 m", height: "2.6 m" },
     specs: [
       { label: "Payload", value: "3,000 kg" },
       { label: "Skip", value: "180 degree swivel" },
@@ -157,6 +163,7 @@ export const FLEET: Machine[] = [
     weekRate: 35000,
     transport: "heavy",
     units: { leeds: 1, manchester: 1, birmingham: 1, bristol: 1 },
+    size: { length: "2.4 m", height: "2.5 m" },
     specs: [
       { label: "Operating weight", value: "2,700 kg" },
       { label: "Drum width", value: "1,200 mm" },
@@ -180,6 +187,7 @@ export const FLEET: Machine[] = [
     weekRate: 16500,
     transport: "light",
     units: { leeds: 3, manchester: 3, birmingham: 2, bristol: 2 },
+    size: { length: "1.6 m", height: "1.0 m" },
     specs: [
       { label: "Operating weight", value: "498 kg" },
       { label: "Plate width", value: "650 mm" },
@@ -203,6 +211,7 @@ export const FLEET: Machine[] = [
     weekRate: 54000,
     transport: "heavy",
     units: { leeds: 2, manchester: 1, birmingham: 1, bristol: 1 },
+    size: { length: "4.6 m", height: "2.0 m" },
     specs: [
       { label: "Lift height", value: "7.0 m" },
       { label: "Lift capacity", value: "2,500 kg" },
@@ -226,6 +235,7 @@ export const FLEET: Machine[] = [
     weekRate: 27000,
     transport: "light",
     units: { leeds: 3, manchester: 3, birmingham: 2, bristol: 2 },
+    size: { length: "2.4 m", height: "2.1 m stowed" },
     specs: [
       { label: "Working height", value: "7.8 m" },
       { label: "Platform capacity", value: "230 kg, two people" },
@@ -249,6 +259,7 @@ export const FLEET: Machine[] = [
     weekRate: 47000,
     transport: "heavy",
     units: { leeds: 1, manchester: 2, birmingham: 1 },
+    size: { length: "3.1 m", height: "2.6 m stowed" },
     specs: [
       { label: "Working height", value: "12.0 m" },
       { label: "Platform capacity", value: "565 kg, four people" },
@@ -272,6 +283,7 @@ export const FLEET: Machine[] = [
     weekRate: 69000,
     transport: "heavy",
     units: { leeds: 1, manchester: 1, bristol: 1 },
+    size: { length: "6.2 m", height: "2.2 m stowed" },
     specs: [
       { label: "Working height", value: "16.0 m" },
       { label: "Outreach", value: "8.3 m" },
@@ -295,6 +307,7 @@ export const FLEET: Machine[] = [
     weekRate: 31000,
     transport: "light",
     units: { leeds: 2, manchester: 2, birmingham: 1, bristol: 1 },
+    size: { length: "3.4 m", height: "1.9 m" },
     specs: [
       { label: "Prime power", value: "60 kVA, 48 kW" },
       { label: "Outputs", value: "400 V three phase, 230 V single phase" },
@@ -318,6 +331,7 @@ export const FLEET: Machine[] = [
     weekRate: 19000,
     transport: "light",
     units: { leeds: 3, manchester: 2, birmingham: 2, bristol: 2 },
+    size: { length: "2.9 m", height: "9.0 m raised" },
     specs: [
       { label: "Mast height", value: "9.0 m" },
       { label: "Lamps", value: "4 x 320 W LED" },

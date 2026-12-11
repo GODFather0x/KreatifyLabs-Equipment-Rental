@@ -390,7 +390,7 @@ export function BookingFlow({ machine, depot, start, end }: BookingFlowProps) {
       </form>
 
       <aside aria-label="Reservation summary" className="lg:sticky lg:top-6 lg:self-start">
-        <div className="rounded-lg border border-border bg-raised p-5 shadow-raised sm:p-6">
+        <div className="panel p-5 sm:p-6">
           <div className="flex items-center gap-4">
             <MachineArt kind={machine.art} scale={machine.artScale} className="h-16 w-24 shrink-0 rounded-md bg-surface" />
             <div>
