@@ -92,7 +92,7 @@ export default function HomePage() {
       <div className="mt-24">
         <ScrollSequence
           base="/sequences/yard"
-          count={150}
+          count={120}
           alt="An orange 1.8 tonne mini excavator standing on a wet concrete hire yard at dusk"
           heading="Ready in the yard"
           beats={YARD_BEATS}

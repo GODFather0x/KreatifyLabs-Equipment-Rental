@@ -20,7 +20,7 @@ The brand in the interface, Ferrow Plant Hire, is fictional. Its machines, price
 
 The home page has one scroll-scrubbed scene ("Ready in the yard"): a slow orbit around a mini excavator that advances as the visitor scrolls.
 
-- 150 WebP frames per set, drawn to a canvas. Desktop set 1280 px wide (7.7 MB), mobile set 720 px wide (4.1 MB). Only one set is requested.
+- 120 WebP frames per set, drawn to a canvas. Desktop set 1280 px wide (6.2 MB), mobile set 720 px wide (3.2 MB). Only one set is requested.
 - The first frame is a normal image in the page; the rest load after first paint, coarse frames first, and the canvas draws the nearest frame already loaded.
 - GSAP ScrollTrigger maps scroll progress to the frame index. The section is CSS sticky, not pinned by script.
 - With reduced motion or Save-Data the section is a single still with the same text, and no sequence is requested (verified: 1 image request).
