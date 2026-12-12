@@ -16,6 +16,18 @@ The brand in the interface, Ferrow Plant Hire, is fictional. Its machines, price
 
 **The one interaction that sells it:** the yard diary on the home page. Drag across the days you need and every machine row answers at once: how many are free for that whole window, and what it costs.
 
+## Scroll scene
+
+The home page has one scroll-scrubbed scene ("Ready in the yard"): a slow orbit around a mini excavator that advances as the visitor scrolls.
+
+- 150 WebP frames per set, drawn to a canvas. Desktop set 1280 px wide (7.7 MB), mobile set 720 px wide (4.1 MB). Only one set is requested.
+- The first frame is a normal image in the page; the rest load after first paint, coarse frames first, and the canvas draws the nearest frame already loaded.
+- GSAP ScrollTrigger maps scroll progress to the frame index. The section is CSS sticky, not pinned by script.
+- With reduced motion or Save-Data the section is a single still with the same text, and no sequence is requested (verified: 1 image request).
+- Source: `src/components/ScrollSequence.tsx`, frames in `public/sequences/yard/`.
+
+The still and the clip behind this scene are AI-generated (Google Gemini app: Nano Banana image model for the still, the Gemini video model for the orbit). They show a fictional machine with no brand markings. They are not photographs of a real yard or a real product.
+
 ## Features
 
 - **Yard diary board.** Fourteen days of fleet availability. Drag across the day strip, or type the dates, and the board, the search form and every link share the same hire window.

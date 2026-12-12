@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { HireFinder } from "@/components/HireFinder";
 import { MachineArt } from "@/components/MachineArt";
+import { ScrollSequence } from "@/components/ScrollSequence";
 import AnimatedContent from "@/components/react-bits/AnimatedContent";
 import SplitText from "@/components/react-bits/SplitText";
 import { addDays, toDay } from "@/lib/dates";
@@ -35,6 +36,24 @@ function FinderFallback() {
     </>
   );
 }
+
+const YARD_BEATS = [
+  {
+    at: 0.12,
+    title: "Walk round it before you book",
+    body: "Every machine is checked and fuelled in the yard the day before it goes out.",
+  },
+  {
+    at: 0.5,
+    title: "The unit you reserve is the unit you get",
+    body: "Your booking holds one numbered machine at one depot for the whole window, not a place in a queue.",
+  },
+  {
+    at: 0.88,
+    title: "On site the next working day",
+    body: "Reserve by 15:00 and it is delivered, or collect it from the depot holding your unit.",
+  },
+];
 
 const STEPS = [
   {
@@ -69,6 +88,16 @@ export default function HomePage() {
           </Suspense>
         </div>
       </section>
+
+      <div className="mt-24">
+        <ScrollSequence
+          base="/sequences/yard"
+          count={150}
+          alt="An orange 1.8 tonne mini excavator standing on a wet concrete hire yard at dusk"
+          heading="Ready in the yard"
+          beats={YARD_BEATS}
+        />
+      </div>
 
       <section aria-labelledby="fleet-title" className="container-page mt-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
